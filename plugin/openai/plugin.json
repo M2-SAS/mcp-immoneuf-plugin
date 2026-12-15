@@ -1,7 +1,7 @@
 {
     "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
     "name": "m2immoneuf",
-    "version": "0.2.3",
+    "version": "0.2.4",
     "description": "Search and compare about new-build homes and lands in France. Provide some efficient tools in partnership with promoters to help you to find the best option to make an investment.",
     "author": {
         "name": "M2",

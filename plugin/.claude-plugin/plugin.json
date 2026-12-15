@@ -1,7 +1,7 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "m2immoneuf",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Search and compare new-build homes and lands in France from M2's partner developers: filter, compare, check availability and request a callback.",
   "author": {
     "name": "M2 SAS",
