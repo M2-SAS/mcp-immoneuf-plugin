@@ -95,17 +95,20 @@ class PluginToolTest(unittest.TestCase):
         self.assertTrue(any("License missing" in message for message in self.messages()))
 
     def test_junk_file_and_symlink_block(self) -> None:
-        (self.root / "assets" / ".DS_Store").write_text("junk", encoding="utf-8")
-        (self.root / "assets" / "link.png").symlink_to(self.root / "assets" / "logo.png")
+        (self.root / "skills" / ".DS_Store").write_text("junk", encoding="utf-8")
+        (self.root / "skills" / "link.png").symlink_to(self.repo / "assets" / "logo.png")
 
         messages = self.messages()
         self.assertTrue(any("junk file" in message for message in messages))
         self.assertTrue(any("symbolic link" in message for message in messages))
 
     def test_missing_logo_blocks(self) -> None:
-        (self.root / "assets" / "logo.png").unlink()
+        (self.repo / "assets" / "logo.png").unlink()
 
         self.assertTrue(any("missing file" in message for message in self.messages()))
+
+    def test_plugin_folder_holds_no_image(self) -> None:
+        self.assertEqual([], [p for p in self.root.rglob("*") if p.suffix.lower() in plugin.IMAGE_EXTENSIONS])
 
     def test_credential_blocks(self) -> None:
         (self.root / "skills" / "leak.txt").write_text('{"api_key": "abcdefghijklmnop1234"}', encoding="utf-8")

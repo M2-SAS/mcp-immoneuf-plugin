@@ -18,8 +18,8 @@ The plugin bundles one remote MCP server and two skills. It runs no local code, 
 
 ## Data sent to the server
 
-- Search criteria written in the chat (city, budget, size, outdoor space, delivery date), and the AI assistant used. They are stored without any identity for 180 days.
-- Only when the user explicitly agrees, for one request at a time: first name, last name, email, phone, the home concerned and the optional message, budget, project and callback time. They are forwarded to the partner developer's sales adviser, or to M2.
+- Search criteria written in the chat (city, budget, size, outdoor space, delivery date), and the AI assistant used. They are stored without any identity for less than 24 hours, then deleted automatically.
+- Only when the user explicitly agrees, for one request at a time: first name, last name, email, phone, the home concerned and the optional message, budget, project and callback time. They are forwarded to the partner developer's sales adviser, or to M2, and anonymized on M2's servers less than 24 hours later (name, email, phone and message erased). The partner developer then handles them under its own policy.
 
 Nothing else leaves the conversation. Reservations and payments are not supported. Full details: [privacy policy](https://www.m2agent.co/politique-de-confidentialite) and [terms](https://www.m2agent.co/conditions-generales).
 
@@ -45,8 +45,8 @@ plugin/                             The plugin itself, what Claude installs
   .claude-plugin/plugin.json        Claude manifest (source of truth for name and version)
   .mcp.json                         Remote MCP server declaration for Claude
   skills/                           Skills shared by Claude and ChatGPT
-  assets/logo.png                   Logo
   openai/                           plugin.json and mcp.json of the ChatGPT / OpenAI package
+assets/logo.png                     Logo, only added to the ChatGPT / OpenAI ZIP (kept out of plugin/ so the Claude directory has no image to check)
 scripts/plugin.py                   Local pre-submission check and ZIP builder (Python 3, standard library only)
 tests/                              Tests of scripts/plugin.py
 ```

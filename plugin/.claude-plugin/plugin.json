@@ -1,7 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "m2immoneuf",
-  "displayName": "M2Immoneuf",
   "version": "0.2.3",
   "description": "Search and compare new-build homes and lands in France from M2's partner developers: filter, compare, check availability and request a callback.",
   "author": {
@@ -12,8 +11,5 @@
   "repository": "https://github.com/M2-SAS/mcp-immoneuf-plugin",
   "license": "MIT",
   "keywords": ["real-estate", "new-build", "lands", "immobilier-neuf", "mcp", "promoters"],
-  "icon": "./assets/logo.png",
-  "supportUrl": "https://www.m2agent.co/faq",
-  "privacyPolicyUrl": "https://www.m2agent.co/politique-de-confidentialite",
-  "termsOfServiceUrl": "https://www.m2agent.co/conditions-generales"
+  "privacyPolicyUrl": "https://www.m2agent.co/politique-de-confidentialite"
 }

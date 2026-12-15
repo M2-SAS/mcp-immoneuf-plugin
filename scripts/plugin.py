@@ -21,6 +21,7 @@ from pathlib import Path
 
 REPOSITORY = Path(__file__).resolve().parent.parent
 ROOT = REPOSITORY / "plugin"
+ASSETS = "assets"  # lives at the repository root: the Claude directory cannot check images inside the plugin folder
 
 CLAUDE_MANIFEST = ".claude-plugin/plugin.json"
 OPENAI_MANIFEST = "openai/plugin.json"
@@ -254,7 +255,7 @@ def check_assets(root: Path, report: Report) -> None:
     interface = manifest.get("extensions", {}).get("com.openai", {}).get("interface", {})
     for key in ("logo", "composerIcon"):
         reference = interface.get(key)
-        if reference and not (root / reference).resolve().is_file():
+        if reference and not (root.parent / reference.removeprefix("./")).resolve().is_file():
             report.block(f"{OPENAI_MANIFEST}: {key} points to a missing file ({reference})")
 
 
@@ -308,10 +309,10 @@ def write_version(path: Path, old: str, new: str) -> None:
 
 def archive_entries(root: Path) -> list[tuple[Path, str]]:
     entries = [(root / OPENAI_MANIFEST, "plugin.json"), (root / OPENAI_MCP, "mcp.json")]
-    for folder in ("assets", "skills"):
-        for path in sorted((root / folder).rglob("*")):
+    for base, folder in ((root.parent, ASSETS), (root, "skills")):
+        for path in sorted((base / folder).rglob("*")):
             if path.is_file() and path.name.lower() not in JUNK_FILES:
-                entries.append((path, str(path.relative_to(root))))
+                entries.append((path, str(path.relative_to(base))))
     return sorted(entries, key=lambda entry: entry[1])
 
 
